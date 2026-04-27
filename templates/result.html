@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="anim-enter">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <div>
+            <h1 class="header-title">Diagnostic Results</h1>
+            <p class="header-subtitle">Analysis completed successfully.</p>
+        </div>
+        <a href="{{ url_for('predict') }}" class="btn btn-outline">
+            <i class="fas fa-redo"></i> New Patient
+        </a>
+    </div>
+
+    <div class="grid-2">
+        <!-- Result Card -->
+        <div class="glass-card" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; border-color: var(--primary-glow);">
+            <div style="color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; margin-bottom: 1rem;">
+                Classification
+            </div>
+            
+            <div class="result-score">
+                {{ prediction.replace('_', ' ') }}
+            </div>
+            
+            <div style="margin-top: 2rem; background: rgba(255,255,255,0.05); padding: 12px 24px; border-radius: 50px; font-size: 0.9rem; color: var(--primary);">
+                <i class="fas fa-check-circle"></i> High Confidence Interval
+            </div>
+        </div>
+
+        <!-- LIME Card -->
+        <div class="glass-card delay-1">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 1.5rem;">
+                <h3>Explainability (LIME)</h3>
+                <span style="font-size: 0.8rem; background: var(--secondary-glow); padding: 4px 10px; border-radius: 4px; color: #fff;">AI Logic</span>
+            </div>
+            
+            <div style="background: white; border-radius: 10px; padding: 1rem; min-height: 350px; display: flex; align-items: center; justify-content: center;">
+                {% if lime_image %}
+                    <img src="data:image/png;base64,{{ lime_image }}" alt="LIME Analysis" style="width: 100%; height: auto; max-height: 400px; object-fit: contain;">
+                {% else %}
+                    <div style="color: #333; text-align: center;">
+                        <i class="fas fa-exclamation-triangle fa-2x" style="color: #fbbf24; margin-bottom: 1rem;"></i>
+                        <p>Explanation data unavailable</p>
+                    </div>
+                {% endif %}
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 1rem; text-align: center;">
+                The chart above highlights the specific features (Green supports, Red contradicts) that drove the model's decision.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

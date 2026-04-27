@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XAI Obesity Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    {% if request.endpoint in ['login', 'register'] %}
+    <!-- Auth Layout (Full Screen) -->
+    {% block auth_content %}{% endblock %}
+    {% else %}
+    <!-- Dashboard Layout -->
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="brand">
+                <i class="fas fa-brain fa-lg"></i>
+                <span>Obesity Risk Predictor</span>
+            </div>
+
+            <ul class="nav-links">
+                <li class="nav-item">
+                    <a href="{{ url_for('landing') }}" class="{{ 'active' if request.endpoint == 'landing' }}">
+                        <i class="fas fa-grid-2"></i> <span>Overview</span>
+                    </a>
+                </li>
+                {% if current_user.is_authenticated %}
+                <li class="nav-item">
+                    <a href="{{ url_for('predict') }}" class="{{ 'active' if request.endpoint == 'predict' }}">
+                        <i class="fas fa-wave-square"></i> <span>Diagnostics</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ url_for('analytics') }}" class="{{ 'active' if request.endpoint == 'analytics' }}">
+                        <i class="fas fa-chart-pie"></i> <span>Analytics</span>
+                    </a>
+                </li>
+                {% if current_user.is_admin %}
+                <li class="nav-item">
+                    <a href="{{ url_for('admin_dashboard') }}"
+                        class="{{ 'active' if request.endpoint == 'admin_dashboard' }}">
+                        <i class="fas fa-shield-halved"></i> <span>Admin</span>
+                    </a>
+                </li>
+                {% endif %}
+                {% endif %}
+                <li class="nav-item">
+                    <a href="{{ url_for('paper') }}" class="{{ 'active' if request.endpoint == 'paper' }}">
+                        <i class="fas fa-file-contract"></i> <span>Research</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="user-panel">
+                {% if current_user.is_authenticated %}
+                <div style="display:flex; flex-direction:column; gap:2px;">
+                    <span style="font-size:0.8rem; color:var(--text-muted)">Signed in as</span>
+                    <span style="font-weight:600; color:var(--primary)">{{ current_user.username }}</span>
+                </div>
+                <a href="{{ url_for('logout') }}" style="color:var(--text-muted); transition:0.3s;"><i
+                        class="fas fa-power-off"></i></a>
+                {% else %}
+                <a href="{{ url_for('login') }}"
+                    style="color:var(--primary); font-weight:600; text-decoration:none;">Login</a>
+                {% endif %}
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-wrapper">
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }} anim-enter">
+                {{ message }}
+            </div>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    {% endif %}
+
+</body>
+
+</html>

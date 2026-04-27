@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container fade-in">
+    <h1 style="margin-bottom: 2rem;">Admin Dashboard</h1>
+    
+    <div class="glass-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h3>User Management</h3>
+            <span style="background: var(--secondary); padding: 5px 10px; border-radius: 15px; font-size: 0.9rem;">
+                Total Users: {{ users|length }}
+            </span>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Role</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.username }}</td>
+                    <td>
+                        {% if user.is_admin %}
+                            <span style="color: var(--secondary); font-weight: bold;">Admin</span>
+                        {% else %}
+                            User
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if not user.is_admin %}
+                        <form method="POST" style="display: inline;">
+                            <input type="hidden" name="delete_user_id" value="{{ user.id }}">
+                            <button type="submit" class="btn btn-danger" style="padding: 5px 15px; font-size: 0.8rem;" onclick="return confirm('Are you sure?')">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </form>
+                        {% else %}
+                            <span style="color: var(--text-muted); font-size: 0.8rem;">Protected</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="anim-enter">
+    <div class="header-section">
+        <h1 class="header-title">New Patient Assessment</h1>
+        <p class="header-subtitle">Enter clinical data below for real-time risk classification.</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('predict') }}">
+        <div class="grid-3">
+            
+            <!-- Column 1: Vitals -->
+            <div class="glass-card">
+                <h3 style="margin-bottom: 1.5rem; color: var(--primary);"><i class="fas fa-user-circle"></i> Biometrics</h3>
+                
+                <div class="input-group">
+                    <label class="input-label">Gender</label>
+                    <select name="Gender" class="custom-input">
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Age</label>
+                    <input type="number" name="Age" step="0.1" class="custom-input" placeholder="Years" required>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Height (m)</label>
+                    <input type="number" name="Height" step="0.01" class="custom-input" placeholder="e.g. 1.75" required>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Weight (kg)</label>
+                    <input type="number" name="Weight" step="0.1" class="custom-input" placeholder="e.g. 70.0" required>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Family History (Overweight)</label>
+                    <select name="family_history" class="custom-input">
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Column 2: Diet -->
+            <div class="glass-card delay-1">
+                <h3 style="margin-bottom: 1.5rem; color: var(--secondary);"><i class="fas fa-utensils"></i> Nutrition</h3>
+                
+                <div class="input-group">
+                    <label class="input-label">High Caloric Food (FAVC)</label>
+                    <select name="FAVC" class="custom-input">
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Veg Consumption (1-3)</label>
+                    <input type="number" name="FCVC" step="0.1" min="1" max="3" class="custom-input" value="2" required>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Meals per Day (1-4)</label>
+                    <input type="number" name="NCP" step="0.1" min="1" max="4" class="custom-input" value="3" required>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Snacking Habit (CAEC)</label>
+                    <select name="CAEC" class="custom-input">
+                        <option value="Sometimes">Sometimes</option>
+                        <option value="Frequently">Frequently</option>
+                        <option value="Always">Always</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Water Intake (1-3)</label>
+                    <input type="number" name="CH2O" step="0.1" min="1" max="3" class="custom-input" value="2" required>
+                </div>
+            </div>
+
+            <!-- Column 3: Lifestyle -->
+            <div class="glass-card delay-2">
+                <h3 style="margin-bottom: 1.5rem; color: var(--accent);"><i class="fas fa-person-running"></i> Lifestyle</h3>
+                
+                <div class="input-group">
+                    <label class="input-label">Smoker</label>
+                    <select name="SMOKE" class="custom-input">
+                        <option value="no">No</option>
+                        <option value="yes">Yes</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Calorie Monitoring</label>
+                    <select name="SCC" class="custom-input">
+                        <option value="no">No</option>
+                        <option value="yes">Yes</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Physical Activity (0-3)</label>
+                    <input type="number" name="FAF" step="0.1" min="0" max="3" class="custom-input" value="1" required>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Tech Usage (0-2 hrs)</label>
+                    <input type="number" name="TUE" step="0.1" min="0" max="2" class="custom-input" value="1" required>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Alcohol (CALC)</label>
+                    <select name="CALC" class="custom-input">
+                        <option value="no">No</option>
+                        <option value="Sometimes">Sometimes</option>
+                        <option value="Frequently">Frequently</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Transport Mode</label>
+                    <select name="MTRANS" class="custom-input">
+                        <option value="Public_Transportation">Public Transport</option>
+                        <option value="Automobile">Automobile</option>
+                        <option value="Walking">Walking</option>
+                        <option value="Motorbike">Motorbike</option>
+                        <option value="Bike">Bike</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="anim-enter delay-3" style="margin-top: 2rem; display: flex; justify-content: flex-end;">
+            <button type="submit" class="btn btn-primary" style="padding: 16px 48px; font-size: 1.1rem;">
+                <i class="fas fa-microscope"></i> Run Analysis
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

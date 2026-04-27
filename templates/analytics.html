@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container fade-in">
+    <h1 style="margin-bottom: 2rem;">Model Analytics</h1>
+    
+    <div class="graph-grid">
+        {% for graph in graphs %}
+        <div class="glass-card graph-card">
+            <h3>{{ graph.title }}</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">{{ graph.desc }}</p>
+            <!-- Note: Ensure you move your generated pngs to static/graphs/ -->
+            <img src="{{ url_for('static', filename=graph.src) }}" alt="{{ graph.title }}" onerror="this.src='https://via.placeholder.com/400x300?text=Graph+Not+Found'">
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

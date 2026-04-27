@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block auth_content %}
+<div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative;">
+    
+    <!-- Background Decor -->
+    <div style="position: absolute; top: 20%; left: 20%; width: 300px; height: 300px; background: var(--primary); filter: blur(150px); opacity: 0.2;"></div>
+    <div style="position: absolute; bottom: 20%; right: 20%; width: 300px; height: 300px; background: var(--secondary); filter: blur(150px); opacity: 0.2;"></div>
+
+    <div class="glass-card anim-enter" style="width: 100%; max-width: 420px; padding: 3rem; z-index: 10;">
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <i class="fas fa-brain" style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;"></i>
+            <h2 style="font-size: 1.8rem;">Welcome Back</h2>
+            <p style="color: var(--text-muted);">Sign in to access the platform</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}" style="margin-bottom: 1.5rem; font-size: 0.9rem;">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <div class="input-group">
+                <label class="input-label">Username</label>
+                <input type="text" name="username" class="custom-input" required>
+            </div>
+            <div class="input-group">
+                <label class="input-label">Password</label>
+                <input type="password" name="password" class="custom-input" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                Sign In
+            </button>
+        </form>
+
+        <div style="text-align: center; margin-top: 2rem; font-size: 0.9rem; color: var(--text-muted);">
+            Don't have an account? <a href="{{ url_for('register') }}" style="color: var(--primary); text-decoration: none; font-weight: 600;">Register Now</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container fade-in">
+    <div class="glass-card">
+        <h1>About the Research</h1>
+        <h3 style="color: var(--secondary);">XAI-Enhanced Machine Learning for Obesity Risk Classification</h3>
+        <p style="margin-top: 1rem; line-height: 1.6;">
+            This application implements the methodology described in the IEEE Access paper.
+            It utilizes a <strong>Stacking Ensemble Approach</strong> combined with
+            <strong>Local Interpretable Model-agnostic Explanations (LIME)</strong> to provide accurate and transparent
+            obesity risk assessments.
+        </p>
+
+        <div style="margin-top: 2rem;">
+            <h3>Key Methodologies</h3>
+            <ul style="list-style-type: none; padding: 0;">
+                <li style="margin-bottom: 10px;">
+                    <i class="fas fa-check-circle" style="color: var(--secondary);"></i>
+                    <strong>Base Learners:</strong> Random Forest, Gradient Boosting Machine (GBM), Support Vector
+                    Machine (SVM).
+                </li>
+                <li style="margin-bottom: 10px;">
+                    <i class="fas fa-check-circle" style="color: var(--secondary);"></i>
+                    <strong>Meta Learner:</strong> Logistic Regression.
+                </li>
+                <li style="margin-bottom: 10px;">
+                    <i class="fas fa-check-circle" style="color: var(--secondary);"></i>
+                    <strong>Explainability:</strong> LIME is used to interpret local predictions, highlighting key
+                    features like Weight, Age, and Dietary habits.
+                </li>
+            </ul>
+        </div>
+
+        <div style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1);">
+            <p><strong>Authors:</strong> C.Nithin Kumar Reddy, C Pardhasaradhi</p>
+            <p><strong>Published in:</strong> IEEE Access, Volume 14, 2026</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
