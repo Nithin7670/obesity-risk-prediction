@@ -254,14 +254,14 @@ def admin_dashboard():
 
     return render_template('admin_dashboard.html', users=users)
 
-# Create Database and Admin User on first run
-with app.app_context():
-    db.create_all()
-    if not User.query.filter_by(username='admin').first():
-        
-        admin = User(username='admin', password=generate_password_hash('admin123'), is_admin=True)
-        db.session.add(admin)
-        db.session.commit()
-
 if __name__ == '__main__':
-    app.run(debug=True)
+    print("Starting Flask application...")
+    # Create Database and Admin User on first run
+    with app.app_context():
+        db.create_all()
+        if not User.query.filter_by(username='admin').first():
+            admin = User(username='admin', password=generate_password_hash('admin123'), is_admin=True)
+            db.session.add(admin)
+            db.session.commit()
+    
+    app.run(host='127.0.0.1', port=5000, debug=True, use_reloader=False)
